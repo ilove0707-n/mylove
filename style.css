@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    position: relative;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 400px;
+    height: 280px;
+}
+
+.envelope-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f5f5dc 0%, #fffef0 100%);
+    border: 3px solid #d4af37;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+
+/* Kalp şeklinde kapak */
+
+.heart-flap {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    height: 150px;
+    cursor: pointer;
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-origin: center bottom;
+    z-index: 10;
+    filter: drop-shadow(0 10px 30px rgba(238, 90, 111, 0.6));
+}
+
+.heart-flap:hover {
+    transform: translateX(-50%) scale(1.08);
+    filter: drop-shadow(0 15px 40px rgba(238, 90, 111, 0.8));
+}
+
+.heart-flap svg {
+    width: 100%;
+    height: 100%;
+    fill: url(#heartGradient);
+}
+
+.heart-flap svg path {
+    fill: #ff6b6b;
+}
+
+
+/* Kalp açılma animasyonu */
+
+.heart-flap.opened {
+    transform: translateX(-50%) translateY(-150px) rotateX(180deg);
+    opacity: 0.3;
+}
+
+
+/* Mektup kağıdı */
+
+.letter {
+    position: absolute;
+    width: 350px;
+    height: 450px;
+    background: #fffef0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 20%);
+    border-radius: 5px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    opacity: 0;
+    transition: all 1s ease;
+    z-index: 5;
+}
+
+.letter.show {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.letter-content {
+    text-align: center;
+    color: #8b4513;
+}
+
+.letter-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    color: #ee5a6f;
+    text-shadow: 2px 2px 4px rgba(238, 90, 111, 0.3);
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+.letter-content h2 {
+    font-size: 36px;
+    margin-bottom: 30px;
+    color: #ff6b6b;
+    font-style: italic;
+}
+
+.decorative-line {
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ee5a6f, transparent);
+    margin: 30px auto;
+}
+
+.letter-content p {
+    font-size: 20px;
+    line-height: 1.8;
+    color: #8b4513;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.hearts-decoration {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.small-heart {
+    font-size: 30px;
+    color: #ff6b6b;
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.small-heart:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.small-heart:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.small-heart:nth-child(3) {
+    animation-delay: 1s;
+}
+
+
+/* Talimat */
+
+.instruction {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 24px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+    white-space: nowrap;
+}
+
+.instruction.hide {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+
+/* Animasyonlar */
+
+@keyframes heartbeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.1);
+    }
+    50% {
+        transform: scale(1);
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+
+/* Responsive tasarım */
+
+@media (max-width: 768px) {
+    .envelope {
+        width: 300px;
+        height: 210px;
+        transform: scale(0.9);
+    }
+    .heart-flap {
+        width: 150px;
+        height: 150px;
+        top: -60px;
+    }
+    .heart-left,
+    .heart-right {
+        width: 75px;
+        height: 112px;
+    }
+    .letter {
+        width: 280px;
+        height: 380px;
+        padding: 30px;
+    }
+    .letter-content h1 {
+        font-size: 36px;
+    }
+    .letter-content h2 {
+        font-size: 28px;
+    }
+    .letter-content p {
+        font-size: 16px;
+    }
+}
